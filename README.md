@@ -16,7 +16,7 @@ games section against the computer. Adults 18+ only.
   (libSQL) database for random pairing, chat relay, blocks and reports.
 - Identity is a device token stored in the visitor's browser; only its
   hash is used server-side. No profile data is stored — a session row holds
-  country / wanted country / interest only.
+  country / wanted country only.
 
 ## Deploy
 

@@ -123,7 +123,6 @@ const COUNTRIES = [
  ['JP','Japan','اليابان'],['KR','South Korea','كوريا الجنوبية'],['NG','Nigeria','نيجيريا'],['ZA','South Africa','جنوب أفريقيا'],
  ['XX','Another country','دولة أخرى']
 ];
-const INTERESTS = ['music','football','movies','reading','travel','cooking','gaming','fitness','art','technology','photography','nature'];
 const ICEBREAKERS = {
  en:['What made you smile today?','Tea or coffee?','What is your favorite city?','What song is stuck in your head?','Beach or mountains?','What do you do for fun?','What is the best food in your country?','Morning person or night owl?','What movie can you watch again and again?','If you could travel anywhere, where?','Cats or dogs?','What is one small thing you are grateful for?'],
  ar:['إيه اللي خلاك تبتسم النهاردة؟','شاي ولا قهوة؟','إيه مدينتك المفضلة؟','إيه الأغنية اللي معلّقة في دماغك؟','بحر ولا جبال؟','بتعمل إيه في وقت فراغك؟','إيه أحلى أكلة في بلدك؟','بتحب الصبح ولا الليل؟','إيه الفيلم اللي ممكن تشوفه كل مرة؟','لو تقدر تسافر أي مكان، هتروح فين؟','قطط ولا كلاب؟','إيه حاجة صغيرة أنت ممتن ليها؟']
@@ -141,7 +140,6 @@ const T = {
 en:{tagline:'Random chat worldwide',random:'Random',games:'Games',settings:'Settings',
  randomTitle:'Random chat',randomDesc:'Press start and talk to a stranger online right now, anywhere in the world. No profile, no name, no photo — only their country. The chat is deleted when it ends.',
  yourCountry:'Your country',chatFrom:'Chat with someone from',allCountries:'All countries',
- matchInterest:'Match me with someone who likes… (optional)',anyInterest:'Any interest',
  adult:'I confirm I am 18 or older and agree to be respectful.',
  startChatBtn:'▶ Start chatting',searching:'Looking for someone from {country}…',searchingAny:'Looking for someone online…',
  widen:'Tip: choosing All countries finds someone faster.',cancel:'Cancel',next:'Next ⏭',end:'End',
@@ -158,12 +156,10 @@ en:{tagline:'Random chat worldwide',random:'Random',games:'Games',settings:'Sett
  safety:'Safety tips',safetyList:['Never send money to someone you met online.','Do not share your home address, passwords or bank details.','Block and report anyone who pressures or insults you.','LINKO is for adults 18+ only.'],
  back:'‹ Back',error:'Something went wrong. Check your connection and try again.',vs:'vs',round:'Round',
  dominoHow:'Play a tile that matches either end. First to empty their hand wins; if stuck, draw.',
- drawTile:'Draw a tile',ends:'Ends',yourTiles:'Your tiles',ludoHow:'Race to square 30. Roll a 6 for an extra turn.',
- interestNames:{music:'Music',football:'Football',movies:'Movies',reading:'Reading',travel:'Travel',cooking:'Cooking',gaming:'Gaming',fitness:'Fitness',art:'Art',technology:'Technology',photography:'Photography',nature:'Nature'}},
+ drawTile:'Draw a tile',ends:'Ends',yourTiles:'Your tiles',ludoHow:'Race to square 30. Roll a 6 for an extra turn.'},
 ar:{tagline:'محادثة عشوائية مع أشخاص من العالم',random:'عشوائي',games:'ألعاب',settings:'الإعدادات',
  randomTitle:'محادثة عشوائية',randomDesc:'اضغط ابدأ وتحدّث مع شخص غريب موجود الآن من أي مكان في العالم. من غير ملف شخصي ولا اسم ولا صورة، تظهر دولته فقط. وتُحذف المحادثة عند انتهائها.',
  yourCountry:'دولتك',chatFrom:'أتحدث مع شخص من',allCountries:'كل الدول',
- matchInterest:'وصّلني بشخص يحب… (اختياري)',anyInterest:'أي اهتمام',
  adult:'أؤكد أن عمري 18 سنة أو أكثر وأوافق على التعامل باحترام.',
  startChatBtn:'▶ ابدأ المحادثة',searching:'جارٍ البحث عن شخص من {country}…',searchingAny:'جارٍ البحث عن شخص متصل الآن…',
  widen:'نصيحة: اختيار كل الدول يجد شخصًا أسرع.',cancel:'إلغاء',next:'التالي ⏭',end:'إنهاء',
@@ -180,8 +176,7 @@ ar:{tagline:'محادثة عشوائية مع أشخاص من العالم',rand
  safety:'نصائح الأمان',safetyList:['لا ترسل أموالًا أبدًا لشخص تعرفت عليه عبر الإنترنت.','لا تشارك عنوان منزلك أو كلمات المرور أو بياناتك البنكية.','احظر وأبلغ عن أي شخص يضغط عليك أو يسيء إليك.','LINKO للبالغين 18+ فقط.'],
  back:'رجوع ›',error:'حدث خطأ. تحقق من الاتصال وحاول مرة أخرى.',vs:'ضد',round:'جولة',
  dominoHow:'العب قطعة تطابق أحد الطرفين. أول من ينهي قطعه يفوز، وإذا تعطلت اسحب قطعة.',
- drawTile:'اسحب قطعة',ends:'الطرفان',yourTiles:'قطعك',ludoHow:'تسابق حتى المربع 30. رمية 6 تمنحك دورًا إضافيًا.',
- interestNames:{music:'الموسيقى',football:'كرة القدم',movies:'الأفلام',reading:'القراءة',travel:'السفر',cooking:'الطبخ',gaming:'الألعاب الإلكترونية',fitness:'اللياقة',art:'الفن',technology:'التقنية',photography:'التصوير',nature:'الطبيعة'}}
+ drawTile:'اسحب قطعة',ends:'الطرفان',yourTiles:'قطعك',ludoHow:'تسابق حتى المربع 30. رمية 6 تمنحك دورًا إضافيًا.'}
 };
 let lang = localStorage.getItem('linko-lang') || 'en';
 const t = (k, vars) => { let s = (T[lang] && T[lang][k]) || T.en[k] || k;
@@ -319,19 +314,10 @@ function viewRandom() {
       <option value="ANY" ${savedWant==='ANY'?'selected':''}>🌍 ${esc(t('allCountries'))}</option>
       ${COUNTRIES.map(c => `<option value="${c[0]}" ${savedWant===c[0]?'selected':''}>${esc(lang==='ar'?c[2]:c[1])}</option>`).join('')}
     </select>
-    <label>${esc(t('matchInterest'))}</label>
-    <div class="chips" id="r-interest">
-      <button type="button" class="chip on" data-v="">${esc(t('anyInterest'))}</button>
-      ${INTERESTS.map(i => `<button type="button" class="chip" data-v="${i}">${esc(t('interestNames')[i])}</button>`).join('')}
-    </div>
     <label class="checkline"><input type="checkbox" id="r-adult" ${adultOk?'checked':''}><span>${esc(t('adult'))}</span></label>
     <button class="btn" id="r-start" ${adultOk?'':'disabled'}>${esc(t('startChatBtn'))}</button>
     <div class="panel"><h2>${esc(t('safety'))}</h2><ul class="safety">
       ${t('safetyList').map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
-  document.querySelectorAll('#r-interest .chip').forEach(ch => ch.onclick = () => {
-    document.querySelectorAll('#r-interest .chip').forEach(x => x.classList.remove('on'));
-    ch.classList.add('on');
-  });
   const adultBox = document.getElementById('r-adult');
   adultBox.onchange = () => {
     document.getElementById('r-start').disabled = !adultBox.checked;
@@ -343,16 +329,15 @@ function viewRandom() {
     const country = document.getElementById('r-my-country').value;
     localStorage.setItem('linko-want-country', wantCountry);
     localStorage.setItem('linko-my-country', country);
-    const interest = document.querySelector('#r-interest .chip.on').dataset.v;
     try {
-      const d = await api('randomJoin', { country, wantCountry, interest, adult: adultBox.checked });
+      const d = await api('randomJoin', { country, wantCountry, adult: adultBox.checked });
       randMyId = d.myId || randMyId;
       randSession = d.sessionId;
-      viewRandomSession(wantCountry, interest);
+      viewRandomSession(wantCountry);
     } catch { toast(t('error')); }
   };
 }
-function viewRandomSession(wantCountry, interest) {
+function viewRandomSession(wantCountry) {
   const myCountry = localStorage.getItem('linko-my-country') || 'EG';
   stopPoll();
   let lastJson = '', ended = false;
@@ -361,9 +346,9 @@ function viewRandomSession(wantCountry, interest) {
     stopPoll();
     try { await api('randomEnd', { sessionId: randSession }); } catch {}
     try {
-      const d = await api('randomJoin', { country: myCountry, wantCountry, interest, adult: true });
+      const d = await api('randomJoin', { country: myCountry, wantCountry, adult: true });
       randSession = d.sessionId; randMyId = d.myId || randMyId; lastJson = ''; ended = false;
-      viewRandomSession(wantCountry, interest);
+      viewRandomSession(wantCountry);
     } catch { toast(t('error')); viewRandom(); }
   };
   const draw = async () => {
