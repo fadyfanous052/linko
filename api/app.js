@@ -4,7 +4,9 @@
 // Local dev fallback: a local SQLite file when the env vars are absent.
 // Identity is a device token; only its SHA-256 hash is used server-side.
 // No profiles are stored: a session row holds country / wanted country /
-// interest only, and chat messages are deleted when the chat ends.
+// wanted country only, and chat messages are deleted when the chat ends.
+// Pairing is by country choice only; any interest field sent by old
+// clients is ignored.
 const crypto = require('crypto');
 const { createClient } = require('@libsql/client');
 
@@ -38,7 +40,7 @@ async function init() {
         `CREATE TABLE IF NOT EXISTS random_sessions (
           id TEXT PRIMARY KEY, a TEXT NOT NULL, b TEXT, status TEXT NOT NULL,
           a_country TEXT DEFAULT '', b_country TEXT DEFAULT '',
-          want_country TEXT DEFAULT 'ANY', interest TEXT DEFAULT '',
+          want_country TEXT DEFAULT 'ANY',
           icebreaker INTEGER DEFAULT 0, game TEXT DEFAULT '',
           created INTEGER NOT NULL, last_seen INTEGER NOT NULL)`,
         `CREATE TABLE IF NOT EXISTS random_messages (
@@ -169,7 +171,7 @@ const actions = {
     const country = validCountry(body.country, false);
     const want = validCountry(body.wantCountry, true);
     if (!country || !want) throw new Error('bad country');
-    const interest = clean(body.interest, 30);
+    // body.interest from old clients is intentionally ignored.
     // Drop my stale waiting rows and expire old waiters (2 minutes).
     await c.execute({ sql: "DELETE FROM random_sessions WHERE a=? AND status='waiting'", args: [me] });
     await c.execute({ sql: "DELETE FROM random_sessions WHERE status='waiting' AND last_seen < ?", args: [now() - 120000] });
@@ -180,8 +182,7 @@ const actions = {
     for (const s of waiting.rows) {
       const theyWantMe = s.want_country === 'ANY' || s.want_country === country;
       const iWantThem = want === 'ANY' || want === s.a_country;
-      const interestOk = !interest || !s.interest || interest === s.interest;
-      if (!theyWantMe || !iWantThem || !interestOk) continue;
+      if (!theyWantMe || !iWantThem) continue;
       if (await blockedPair(c, me, s.a)) continue;
       const upd = await c.execute({
         sql: "UPDATE random_sessions SET b=?, b_country=?, status='active', icebreaker=?, last_seen=? WHERE id=? AND status='waiting'",
@@ -193,9 +194,9 @@ const actions = {
     }
     const id = uid();
     await c.execute({
-      sql: `INSERT INTO random_sessions (id, a, b, status, a_country, want_country, interest, created, last_seen)
-            VALUES (?,?,NULL,'waiting',?,?,?,?,?)`,
-      args: [id, me, country, want, interest, now(), now()],
+      sql: `INSERT INTO random_sessions (id, a, b, status, a_country, want_country, created, last_seen)
+            VALUES (?,?,NULL,'waiting',?,?,?,?)`,
+      args: [id, me, country, want, now(), now()],
     });
     return { sessionId: id, status: 'waiting', myId: me };
   },
