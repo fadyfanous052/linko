@@ -1,17 +1,22 @@
 # LINKO
 
-Meet people worldwide: serious relationship & marriage, friendship & chat, or both.
-Black & white, English by default with Arabic in Settings, anonymous random chat with
-in-chat games, plus a games section. Adults 18+ only.
+Anonymous random chat with people worldwide. No profile, no name, no photo —
+choose your country, choose who to talk to, press start, and chat with a
+stranger online right now. Messages are deleted when the chat ends.
+Black & white, English by default with Arabic in Settings, in-chat games
+(rock-paper-scissors, tic-tac-toe, would-you-rather, truth-or-dare) plus a
+games section against the computer. Adults 18+ only.
 
 ## How it runs
 
-- Static PWA (`index.html`, `manifest.webmanifest`, `sw.js`) + one Vercel
-  serverless function (`api/app.js`).
-- Shared data (profiles, matches, chats, random pairing) lives in a free
-  Turso (libSQL) database, so every visitor sees the same people.
-- Identity is a device token stored in the visitor's browser — no email or
-  password accounts in v1.
+- Static installable PWA (`index.html`, `manifest.webmanifest`, `sw.js`) —
+  works in Chrome on Android and installs to the home screen; on iPhone,
+  open in Safari and use Share → Add to Home Screen.
+- One Vercel serverless function (`api/app.js`) backed by a free Turso
+  (libSQL) database for random pairing, chat relay, blocks and reports.
+- Identity is a device token stored in the visitor's browser; only its
+  hash is used server-side. No profile data is stored — a session row holds
+  country / wanted country / interest only.
 
 ## Deploy
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LINKO</title>
-<meta name="description" content="LINKO — meet people worldwide: serious relationship, friendship, random chat and games. 18+ only.">
+<meta name="description" content="LINKO — anonymous random chat with people worldwide, plus games. 18+ only.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -36,19 +36,6 @@
   .chip { border:2px solid var(--line); background:var(--bg); color:var(--fg);
     border-radius:999px; padding:8px 14px; font-weight:700; font-size:14px; }
   .chip.on { background:var(--inv-bg); color:var(--inv-fg); }
-  .card { border:2px solid var(--line); border-radius:20px; overflow:hidden; background:var(--bg); }
-  .photo { height:340px; background:var(--soft); display:flex; align-items:center; justify-content:center;
-    font-size:110px; font-weight:900; }
-  .photo img { width:100%; height:100%; object-fit:cover; }
-  .cardbody { padding:16px; }
-  .name { font-size:24px; font-weight:900; }
-  .meta { color:var(--muted); font-weight:600; margin-top:2px; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-  .tag { border:1.5px solid var(--line); border-radius:999px; padding:3px 10px; font-size:13px; font-weight:700; }
-  .swipebar { display:flex; gap:14px; margin-top:16px; }
-  .swipebar button { flex:1; padding:16px; border-radius:999px; font-size:18px; font-weight:900;
-    border:2px solid var(--line); background:var(--bg); color:var(--fg); }
-  .swipebar .like { background:var(--inv-bg); color:var(--inv-fg); }
   nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:560px;
     display:flex; background:var(--bg); border-top:2px solid var(--line); z-index:20; }
   nav button { flex:1; background:none; border:none; color:var(--muted); padding:10px 2px 12px;
@@ -56,10 +43,6 @@
   nav button .ic { display:block; font-size:21px; line-height:1.1; }
   nav button.on { color:var(--fg); }
   nav button.on::before { content:""; position:absolute; top:-2px; left:22%; right:22%; height:4px; background:var(--fg); }
-  .badge { position:absolute; top:4px; inset-inline-end:18%; background:var(--inv-bg); color:var(--inv-fg);
-    border-radius:999px; min-width:19px; height:19px; font-size:11px; display:flex; align-items:center; justify-content:center; padding:0 5px; }
-  .listitem { display:flex; gap:12px; align-items:center; width:100%; text-align:start;
-    border:2px solid var(--line); border-radius:16px; padding:12px; margin-bottom:10px; background:var(--bg); color:var(--fg); }
   .avatar { width:54px; height:54px; border-radius:50%; border:2px solid var(--line); background:var(--soft);
     display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900; overflow:hidden; flex:none; }
   .avatar img { width:100%; height:100%; object-fit:cover; }
@@ -97,10 +80,6 @@
   .toast { position:fixed; bottom:96px; left:50%; transform:translateX(-50%); background:var(--inv-bg);
     color:var(--inv-fg); padding:12px 20px; border-radius:999px; font-weight:800; z-index:60;
     max-width:92%; text-align:center; }
-  .modal { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:50; display:flex;
-    align-items:center; justify-content:center; padding:20px; }
-  .modalbox { background:var(--bg); color:var(--fg); border:2px solid var(--line); border-radius:22px;
-    padding:24px; max-width:420px; width:100%; text-align:center; }
   .spin { width:54px; height:54px; border:6px solid var(--soft); border-top-color:var(--fg);
     border-radius:50%; margin:26px auto; animation:sp 0.9s linear infinite; }
   @keyframes sp { to { transform:rotate(360deg); } }
@@ -144,7 +123,6 @@ const COUNTRIES = [
  ['JP','Japan','اليابان'],['KR','South Korea','كوريا الجنوبية'],['NG','Nigeria','نيجيريا'],['ZA','South Africa','جنوب أفريقيا'],
  ['XX','Another country','دولة أخرى']
 ];
-const GOVERNORATES = ['Cairo','Giza','Alexandria','Qalyubia','Port Said','Suez','Dakahlia','Sharqia','Gharbia','Monufia','Beheira','Kafr El Sheikh','Faiyum','Beni Suef','Minya','Asyut','Sohag','Qena','Luxor','Aswan','Red Sea','New Valley','Matrouh','North Sinai','South Sinai','Ismailia','Damietta'];
 const INTERESTS = ['music','football','movies','reading','travel','cooking','gaming','fitness','art','technology','photography','nature'];
 const ICEBREAKERS = {
  en:['What made you smile today?','Tea or coffee?','What is your favorite city?','What song is stuck in your head?','Beach or mountains?','What do you do for fun?','What is the best food in your country?','Morning person or night owl?','What movie can you watch again and again?','If you could travel anywhere, where?','Cats or dogs?','What is one small thing you are grateful for?'],
@@ -160,65 +138,47 @@ const TOD = {
 };
 /* ================= i18n ================= */
 const T = {
-en:{tagline:'Meet people worldwide',discover:'Discover',random:'Random',games:'Games',matches:'Matches',profile:'Profile',
- createProfile:'Create your profile',editProfile:'Edit profile',name:'Name',age:'Age',gender:'Gender',female:'Female',male:'Male',
- intent:'I am here for',serious:'Serious relationship & marriage',friendship:'Friendship & chat',both:'Both',
- country:'Country',governorate:'Governorate',interests:'Interests',bio:'About me',photo:'Photo (optional)',
- adult:'I confirm I am 18 or older and agree to be respectful.',save:'Save & start',saveChanges:'Save changes',
- fillAll:'Please fill name, age (18+), gender, goal and country, and confirm you are 18+.',
- countryFilter:'Country',allCountries:'All countries',allGov:'All governorates',ageRange:'Age range',
- like:'♥ Like',skip:'✕ Skip',noMore:'No more profiles here right now. Try another country or come back later.',
- itsMatch:"It's a match!",matchWith:'You and {name} liked each other.',startChat:'Start chatting',keepBrowsing:'Keep browsing',
- randomTitle:'Random chat',randomDesc:'Press start and talk to a stranger online right now, anywhere in the world. No name, no photo — only their country. The chat is deleted when it ends.',
- chatFrom:'Chat with someone from',matchInterest:'Match me with someone who likes… (optional)',anyInterest:'Any interest',
+en:{tagline:'Random chat worldwide',random:'Random',games:'Games',settings:'Settings',
+ randomTitle:'Random chat',randomDesc:'Press start and talk to a stranger online right now, anywhere in the world. No profile, no name, no photo — only their country. The chat is deleted when it ends.',
+ yourCountry:'Your country',chatFrom:'Chat with someone from',allCountries:'All countries',
+ matchInterest:'Match me with someone who likes… (optional)',anyInterest:'Any interest',
+ adult:'I confirm I am 18 or older and agree to be respectful.',
  startChatBtn:'▶ Start chatting',searching:'Looking for someone from {country}…',searchingAny:'Looking for someone online…',
  widen:'Tip: choosing All countries finds someone faster.',cancel:'Cancel',next:'Next ⏭',end:'End',
  strangerFrom:'Stranger from {country}',icebreaker:'Icebreaker',typeMsg:'Type a message…',send:'Send',
  chatEnded:'This chat has ended and its messages were deleted.',partnerLeft:'The stranger left. Press Next for someone new.',
- block:'Block',report:'Report',blocked:'Blocked. You will not see each other again.',reported:'Report sent. Thank you.',
+ block:'Block',report:'Report',blocked:'Blocked. You will not be paired again.',reported:'Report sent. Thank you.',
  reportReason:'Why are you reporting?',gamesTitle:'Games',playVsComputer:'Play against the computer',
  rps:'Rock Paper Scissors',ttt:'Tic-Tac-Toe',ludo:'Ludo race',domino:'Domino',wyr:'Would You Rather',tod:'Truth or Dare',
  you:'You',computer:'Computer',draw:'Draw!',youWin:'You win!',youLose:'You lose!',yourTurn:'Your turn',theirTurn:'Their turn',
- roll:'🎲 Roll',waitingPick:'Waiting for the other pick…',pickOne:'Pick one',nextRound:'Next round',playAgain:'Play again',
- score:'Score',startGame:'Start a game together',chooseGame:'Choose a game',newPrompt:'New prompt',
- noMatches:'No matches yet. Like someone in Discover and hope they like you back!',
- settings:'Settings',language:'Language',pauseProfile:'Pause my profile (hide me from Discover)',
- resumeProfile:'Show my profile again',deleteProfile:'Delete my profile',deleteConfirm:'Delete your profile, matches and chats forever?',
- install:'Install LINKO on your phone',installHow:'Tap the browser menu ⋮ then “Add to Home screen / Install app”.',
- safety:'Safety tips',safetyList:['Never send money to someone you met online.','Do not share your home address, passwords or bank details.','Meet in a public place and tell a friend where you are going.','Block and report anyone who pressures or insults you.','LINKO is for adults 18+ only.'],
- back:'‹ Back',loading:'Loading…',error:'Something went wrong. Check your connection and try again.',
- pausedNote:'Your profile is paused and hidden from Discover.',unread:'new',vs:'vs',round:'Round',
+ roll:'🎲 Roll',waitingPick:'Waiting for the other pick…',pickOne:'Pick one',playAgain:'Play again',
+ score:'Score',startGame:'Start a game together',newPrompt:'New prompt',
+ language:'Language',install:'Install LINKO on your phone',
+ installHow:'Android/Chrome: tap the browser menu ⋮ then “Add to Home screen / Install app”. iPhone: open in Safari, tap Share, then “Add to Home Screen”.',
+ safety:'Safety tips',safetyList:['Never send money to someone you met online.','Do not share your home address, passwords or bank details.','Block and report anyone who pressures or insults you.','LINKO is for adults 18+ only.'],
+ back:'‹ Back',error:'Something went wrong. Check your connection and try again.',vs:'vs',round:'Round',
  dominoHow:'Play a tile that matches either end. First to empty their hand wins; if stuck, draw.',
  drawTile:'Draw a tile',ends:'Ends',yourTiles:'Your tiles',ludoHow:'Race to square 30. Roll a 6 for an extra turn.',
  interestNames:{music:'Music',football:'Football',movies:'Movies',reading:'Reading',travel:'Travel',cooking:'Cooking',gaming:'Gaming',fitness:'Fitness',art:'Art',technology:'Technology',photography:'Photography',nature:'Nature'}},
-ar:{tagline:'تعرّف على أشخاص من جميع أنحاء العالم',discover:'اكتشاف',random:'عشوائي',games:'ألعاب',matches:'توافق',profile:'ملفي',
- createProfile:'أنشئ ملفك',editProfile:'تعديل الملف',name:'الاسم',age:'السن',gender:'النوع',female:'أنثى',male:'ذكر',
- intent:'أنا هنا من أجل',serious:'ارتباط جاد وزواج',friendship:'صداقة ومحادثة',both:'الاثنان معًا',
- country:'الدولة',governorate:'المحافظة',interests:'الاهتمامات',bio:'نبذة عني',photo:'الصورة (اختياري)',
- adult:'أؤكد أن عمري 18 سنة أو أكثر وأوافق على التعامل باحترام.',save:'حفظ والبدء',saveChanges:'حفظ التعديلات',
- fillAll:'من فضلك املأ الاسم والسن (18+) والنوع والهدف والدولة، وأكّد أن عمرك 18+.',
- countryFilter:'الدولة',allCountries:'كل الدول',allGov:'كل المحافظات',ageRange:'الفئة العمرية',
- like:'♥ إعجاب',skip:'✕ تخطي',noMore:'لا توجد ملفات أخرى هنا الآن. جرّب دولة أخرى أو عُد لاحقًا.',
- itsMatch:'حدث توافق!',matchWith:'أنت و{name} أعجبتما ببعضكما.',startChat:'ابدأ المحادثة',keepBrowsing:'تابع التصفح',
- randomTitle:'محادثة عشوائية',randomDesc:'اضغط ابدأ وتحدّث مع شخص غريب موجود الآن من أي مكان في العالم. من غير اسم ولا صورة، تظهر دولته فقط. وتُحذف المحادثة عند انتهائها.',
- chatFrom:'أتحدث مع شخص من',matchInterest:'وصّلني بشخص يحب… (اختياري)',anyInterest:'أي اهتمام',
+ar:{tagline:'محادثة عشوائية مع أشخاص من العالم',random:'عشوائي',games:'ألعاب',settings:'الإعدادات',
+ randomTitle:'محادثة عشوائية',randomDesc:'اضغط ابدأ وتحدّث مع شخص غريب موجود الآن من أي مكان في العالم. من غير ملف شخصي ولا اسم ولا صورة، تظهر دولته فقط. وتُحذف المحادثة عند انتهائها.',
+ yourCountry:'دولتك',chatFrom:'أتحدث مع شخص من',allCountries:'كل الدول',
+ matchInterest:'وصّلني بشخص يحب… (اختياري)',anyInterest:'أي اهتمام',
+ adult:'أؤكد أن عمري 18 سنة أو أكثر وأوافق على التعامل باحترام.',
  startChatBtn:'▶ ابدأ المحادثة',searching:'جارٍ البحث عن شخص من {country}…',searchingAny:'جارٍ البحث عن شخص متصل الآن…',
  widen:'نصيحة: اختيار كل الدول يجد شخصًا أسرع.',cancel:'إلغاء',next:'التالي ⏭',end:'إنهاء',
  strangerFrom:'شخص غريب من {country}',icebreaker:'سؤال لكسر الجليد',typeMsg:'اكتب رسالة…',send:'إرسال',
  chatEnded:'انتهت هذه المحادثة وحُذفت رسائلها.',partnerLeft:'غادر الشخص الغريب. اضغط التالي لشخص جديد.',
- block:'حظر',report:'إبلاغ',blocked:'تم الحظر. لن يرى كل منكما الآخر مرة أخرى.',reported:'تم إرسال البلاغ. شكرًا لك.',
+ block:'حظر',report:'إبلاغ',blocked:'تم الحظر. لن يتم توصيلكما مرة أخرى.',reported:'تم إرسال البلاغ. شكرًا لك.',
  reportReason:'ما سبب الإبلاغ؟',gamesTitle:'الألعاب',playVsComputer:'العب ضد الكمبيوتر',
  rps:'حجر ورقة مقص',ttt:'إكس أو',ludo:'سباق لودو',domino:'دومينو',wyr:'لو خيّروك',tod:'صراحة أم جرأة',
  you:'أنت',computer:'الكمبيوتر',draw:'تعادل!',youWin:'فزت!',youLose:'خسرت!',yourTurn:'دورك',theirTurn:'دور الطرف الآخر',
- roll:'🎲 ارمِ النرد',waitingPick:'في انتظار اختيار الطرف الآخر…',pickOne:'اختر واحدًا',nextRound:'الجولة التالية',playAgain:'العب مرة أخرى',
- score:'النتيجة',startGame:'ابدأ لعبة معًا',chooseGame:'اختر لعبة',newPrompt:'سؤال جديد',
- noMatches:'لا يوجد توافق بعد. أعجب بشخص في الاكتشاف ونتمنى أن يعجب بك أيضًا!',
- settings:'الإعدادات',language:'اللغة',pauseProfile:'إيقاف ملفي مؤقتًا (إخفائي من الاكتشاف)',
- resumeProfile:'إظهار ملفي مرة أخرى',deleteProfile:'حذف ملفي',deleteConfirm:'هل تحذف ملفك والتوافق والمحادثات نهائيًا؟',
- install:'ثبّت LINKO على هاتفك',installHow:'اضغط قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية / تثبيت التطبيق».',
- safety:'نصائح الأمان',safetyList:['لا ترسل أموالًا أبدًا لشخص تعرفت عليه عبر الإنترنت.','لا تشارك عنوان منزلك أو كلمات المرور أو بياناتك البنكية.','قابل في مكان عام وأخبر صديقًا بمكانك.','احظر وأبلغ عن أي شخص يضغط عليك أو يسيء إليك.','LINKO للبالغين 18+ فقط.'],
- back:'رجوع ›',loading:'جارٍ التحميل…',error:'حدث خطأ. تحقق من الاتصال وحاول مرة أخرى.',
- pausedNote:'ملفك متوقف مؤقتًا ومخفي من الاكتشاف.',unread:'جديد',vs:'ضد',round:'جولة',
+ roll:'🎲 ارمِ النرد',waitingPick:'في انتظار اختيار الطرف الآخر…',pickOne:'اختر واحدًا',playAgain:'العب مرة أخرى',
+ score:'النتيجة',startGame:'ابدأ لعبة معًا',newPrompt:'سؤال جديد',
+ language:'اللغة',install:'ثبّت LINKO على هاتفك',
+ installHow:'أندرويد/كروم: اضغط قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية / تثبيت التطبيق». آيفون: افتح في سفاري، اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».',
+ safety:'نصائح الأمان',safetyList:['لا ترسل أموالًا أبدًا لشخص تعرفت عليه عبر الإنترنت.','لا تشارك عنوان منزلك أو كلمات المرور أو بياناتك البنكية.','احظر وأبلغ عن أي شخص يضغط عليك أو يسيء إليك.','LINKO للبالغين 18+ فقط.'],
+ back:'رجوع ›',error:'حدث خطأ. تحقق من الاتصال وحاول مرة أخرى.',vs:'ضد',round:'جولة',
  dominoHow:'العب قطعة تطابق أحد الطرفين. أول من ينهي قطعه يفوز، وإذا تعطلت اسحب قطعة.',
  drawTile:'اسحب قطعة',ends:'الطرفان',yourTiles:'قطعك',ludoHow:'تسابق حتى المربع 30. رمية 6 تمنحك دورًا إضافيًا.',
  interestNames:{music:'الموسيقى',football:'كرة القدم',movies:'الأفلام',reading:'القراءة',travel:'السفر',cooking:'الطبخ',gaming:'الألعاب الإلكترونية',fitness:'اللياقة',art:'الفن',technology:'التقنية',photography:'التصوير',nature:'الطبيعة'}}
@@ -235,7 +195,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, ch =>
 let token = localStorage.getItem('linko-token');
 if (!token) { token = [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2,'0')).join('');
   localStorage.setItem('linko-token', token); }
-let me = null, tab = 'discover', pollTimer = null, deferredInstall = null;
+let tab = 'random', pollTimer = null, deferredInstall = null, randMyId = '';
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
 
 async function api(action, extra) {
@@ -266,171 +226,13 @@ document.getElementById('themeBtn').onclick = () => {
   localStorage.setItem('linko-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
 };
 
-function renderTabs(unreadTotal) {
+function renderTabs() {
   const bar = document.getElementById('tabbar');
-  if (!me) { bar.classList.add('hidden'); return; }
   bar.classList.remove('hidden');
-  const tabs = [['discover','♥'],['random','🎲'],['games','🕹'],['matches','💬'],['profile','👤']];
+  const tabs = [['random','🎲'],['games','🕹'],['settings','⚙️']];
   bar.innerHTML = tabs.map(([k,ic]) =>
-    `<button data-tab="${k}" class="${tab===k?'on':''}"><span class="ic">${ic}</span>${esc(t(k))}` +
-    (k==='matches' && unreadTotal ? `<span class="badge">${unreadTotal}</span>` : '') + '</button>').join('');
+    `<button data-tab="${k}" class="${tab===k?'on':''}"><span class="ic">${ic}</span>${esc(t(k))}</button>`).join('');
   bar.querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
-}
-async function refreshBadge() {
-  if (!me) return;
-  try { const d = await api('matches');
-    renderTabs(d.matches.reduce((s,m) => s + m.unread, 0)); } catch {}
-}
-/* ================= profile ================= */
-let photoData = '';
-function profileForm(existing) {
-  stopPoll(); renderTabs(0);
-  const p = existing || { name:'', age:'', gender:'', intent:'', country:'EG', governorate:'', interests:[], bio:'', photo:'' };
-  photoData = p.photo || '';
-  $app().innerHTML = `
-    <h2>${esc(existing ? t('editProfile') : t('createProfile'))}</h2>
-    <label>${esc(t('photo'))}</label>
-    <div class="row"><input type="file" accept="image/*" id="pf-photo" style="flex:2">
-      <div class="avatar" id="pf-preview">${photoData ? `<img src="${photoData}">` : '?'}</div></div>
-    <label>${esc(t('name'))}</label><input id="pf-name" maxlength="40" value="${esc(p.name)}">
-    <div class="row"><div><label>${esc(t('age'))}</label><input id="pf-age" type="number" min="18" max="99" value="${esc(p.age)}"></div>
-    <div><label>${esc(t('gender'))}</label><div class="chips" id="pf-gender">
-      ${['female','male'].map(g => `<button type="button" class="chip ${p.gender===g?'on':''}" data-v="${g}">${esc(t(g))}</button>`).join('')}
-    </div></div></div>
-    <label>${esc(t('intent'))}</label><div class="chips" id="pf-intent">
-      ${['serious','friendship','both'].map(i => `<button type="button" class="chip ${p.intent===i?'on':''}" data-v="${i}">${esc(t(i))}</button>`).join('')}
-    </div>
-    <div class="row"><div><label>${esc(t('country'))}</label><select id="pf-country">
-      ${COUNTRIES.map(c => `<option value="${c[0]}" ${p.country===c[0]?'selected':''}>${esc(lang==='ar'?c[2]:c[1])}</option>`).join('')}
-    </select></div>
-    <div id="pf-gov-wrap"><label>${esc(t('governorate'))}</label><select id="pf-gov">
-      <option value="">—</option>
-      ${GOVERNORATES.map(g => `<option ${p.governorate===g?'selected':''}>${esc(g)}</option>`).join('')}
-    </select></div></div>
-    <label>${esc(t('interests'))}</label><div class="chips" id="pf-interests">
-      ${INTERESTS.map(i => `<button type="button" class="chip ${p.interests.includes(i)?'on':''}" data-v="${i}">${esc(t('interestNames')[i])}</button>`).join('')}
-    </div>
-    <label>${esc(t('bio'))}</label><textarea id="pf-bio" rows="3" maxlength="300">${esc(p.bio)}</textarea>
-    <label class="checkline"><input type="checkbox" id="pf-adult" ${existing?'checked':''}><span>${esc(t('adult'))}</span></label>
-    <button class="btn" id="pf-save">${esc(existing ? t('saveChanges') : t('save'))}</button>
-    <div class="panel"><h2>${esc(t('safety'))}</h2><ul class="safety">
-      ${t('safetyList').map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
-  const pickOne = (id) => { const el = document.getElementById(id);
-    el.querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
-      el.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); ch.classList.add('on'); }); };
-  pickOne('pf-gender'); pickOne('pf-intent');
-  document.querySelectorAll('#pf-interests .chip').forEach(ch =>
-    ch.onclick = () => ch.classList.toggle('on'));
-  const countrySel = document.getElementById('pf-country');
-  const govWrap = document.getElementById('pf-gov-wrap');
-  const syncGov = () => govWrap.style.display = countrySel.value === 'EG' ? '' : 'none';
-  countrySel.onchange = syncGov; syncGov();
-  document.getElementById('pf-photo').onchange = (e) => {
-    const file = e.target.files[0]; if (!file) return;
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const scale = Math.min(1, 480 / Math.max(img.width, img.height));
-      canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      photoData = canvas.toDataURL('image/jpeg', 0.75);
-      document.getElementById('pf-preview').innerHTML = `<img src="${photoData}">`;
-    };
-    img.src = URL.createObjectURL(file);
-  };
-  document.getElementById('pf-save').onclick = async () => {
-    const val = (id) => document.getElementById(id).value.trim();
-    const chosen = (id) => { const el = document.querySelector(`#${id} .chip.on`); return el ? el.dataset.v : ''; };
-    const body = { name: val('pf-name'), age: Number(val('pf-age')), gender: chosen('pf-gender'),
-      intent: chosen('pf-intent'), country: countrySel.value,
-      governorate: countrySel.value === 'EG' ? val('pf-gov') : '',
-      interests: [...document.querySelectorAll('#pf-interests .chip.on')].map(x => x.dataset.v),
-      bio: val('pf-bio'), photo: photoData, adult: document.getElementById('pf-adult').checked };
-    if (!body.name || !(body.age >= 18) || !body.gender || !body.intent || !body.adult) { toast(t('fillAll')); return; }
-    try { const d = await api('profileSave', body); me = d.profile; tab = 'discover'; render(); }
-    catch { toast(t('error')); }
-  };
-}
-
-/* ================= discover ================= */
-let deck = [], deckIdx = 0;
-let discFilter = JSON.parse(localStorage.getItem('linko-disc-filter') || '{"country":"ANY","governorate":"","ageMin":18,"ageMax":99}');
-async function viewDiscover() {
-  stopPoll(); renderTabs(0);
-  $app().innerHTML = `
-    ${me.active ? '' : `<div class="panel center"><b>${esc(t('pausedNote'))}</b></div>`}
-    <label>${esc(t('countryFilter'))}</label>
-    <select id="d-country">
-      <option value="ANY" ${discFilter.country==='ANY'?'selected':''}>🌍 ${esc(t('allCountries'))}</option>
-      ${COUNTRIES.map(c => `<option value="${c[0]}" ${discFilter.country===c[0]?'selected':''}>${esc(lang==='ar'?c[2]:c[1])}${me.country===c[0]?' ★':''}</option>`).join('')}
-    </select>
-    <div id="d-gov-wrap"><label>${esc(t('governorate'))}</label><select id="d-gov">
-      <option value="">${esc(t('allGov'))}</option>
-      ${GOVERNORATES.map(g => `<option ${discFilter.governorate===g?'selected':''}>${esc(g)}</option>`).join('')}
-    </select></div>
-    <label>${esc(t('ageRange'))}</label>
-    <div class="row"><input id="d-agemin" type="number" min="18" max="99" value="${discFilter.ageMin}">
-    <input id="d-agemax" type="number" min="18" max="99" value="${discFilter.ageMax}"></div>
-    <div id="d-deck" style="margin-top:18px"><div class="spin"></div></div>`;
-  const cs = document.getElementById('d-country');
-  const syncGov = () => document.getElementById('d-gov-wrap').style.display = cs.value === 'EG' ? '' : 'none';
-  syncGov();
-  const reload = async () => {
-    discFilter = { country: cs.value,
-      governorate: cs.value === 'EG' ? document.getElementById('d-gov').value : '',
-      ageMin: Number(document.getElementById('d-agemin').value) || 18,
-      ageMax: Number(document.getElementById('d-agemax').value) || 99 };
-    localStorage.setItem('linko-disc-filter', JSON.stringify(discFilter));
-    syncGov();
-    try { const d = await api('discover', discFilter); deck = d.profiles; deckIdx = 0; drawCard(); }
-    catch { document.getElementById('d-deck').innerHTML = `<p class="center muted">${esc(t('error'))}</p>`; }
-  };
-  cs.onchange = reload;
-  document.getElementById('d-gov').onchange = reload;
-  document.getElementById('d-agemin').onchange = reload;
-  document.getElementById('d-agemax').onchange = reload;
-  reload();
-}
-function drawCard() {
-  const el = document.getElementById('d-deck'); if (!el) return;
-  const p = deck[deckIdx];
-  if (!p) { el.innerHTML = `<div class="panel center"><div style="font-size:44px">🌍</div><p class="muted">${esc(t('noMore'))}</p></div>`; return; }
-  el.innerHTML = `
-    <div class="card">
-      <div class="photo">${p.photo ? `<img src="${p.photo}">` : esc((p.name || '?')[0].toUpperCase())}</div>
-      <div class="cardbody">
-        <div class="name">${esc(p.name)}, ${p.age}</div>
-        <div class="meta">${esc(t(p.gender))} · ${esc(countryName(p.country))}${p.governorate ? ' · ' + esc(p.governorate) : ''}</div>
-        <div class="meta">${esc(t(p.intent))}</div>
-        ${p.bio ? `<p>${esc(p.bio)}</p>` : ''}
-        <div class="tags">${p.interests.map(i => `<span class="tag">${esc(t('interestNames')[i] || i)}</span>`).join('')}</div>
-      </div>
-    </div>
-    <div class="swipebar">
-      <button id="d-skip">${esc(t('skip'))}</button>
-      <button id="d-like" class="like">${esc(t('like'))}</button>
-    </div>`;
-  const swipe = async (liked) => {
-    try {
-      const d = await api('swipe', { toId: p.id, liked });
-      deckIdx++;
-      if (d.match) showMatch(d.match); else drawCard();
-    } catch { toast(t('error')); }
-  };
-  document.getElementById('d-skip').onclick = () => swipe(false);
-  document.getElementById('d-like').onclick = () => swipe(true);
-}
-function showMatch(match) {
-  const ov = document.getElementById('overlay');
-  ov.innerHTML = `<div class="modal"><div class="modalbox">
-    <div style="font-size:56px">♥</div><h2>${esc(t('itsMatch'))}</h2>
-    <p class="muted">${esc(t('matchWith', { name: match.other ? match.other.name : '' }))}</p>
-    <button class="btn" id="m-chat">${esc(t('startChat'))}</button>
-    <div style="height:10px"></div>
-    <button class="btn ghost" id="m-keep">${esc(t('keepBrowsing'))}</button>
-  </div></div>`;
-  document.getElementById('m-keep').onclick = () => { ov.innerHTML = ''; drawCard(); };
-  document.getElementById('m-chat').onclick = () => { ov.innerHTML = ''; tab = 'matches'; viewChat(match.id); };
 }
 /* ================= shared in-chat games ================= */
 const RPS_ICON = { rock:'✊', paper:'✋', scissors:'✌️' };
@@ -498,80 +300,20 @@ function wireSafetyMenu(otherId, after) {
   };
 }
 
-/* ================= matches & chat ================= */
-async function viewMatches() {
-  stopPoll(); renderTabs(0);
-  $app().innerHTML = `<h2>${esc(t('matches'))}</h2><div id="m-list"><div class="spin"></div></div>`;
-  try {
-    const d = await api('matches');
-    renderTabs(d.matches.reduce((s,m) => s + m.unread, 0));
-    const el = document.getElementById('m-list');
-    if (!d.matches.length) { el.innerHTML = `<div class="panel center"><div style="font-size:44px">💬</div><p class="muted">${esc(t('noMatches'))}</p></div>`; return; }
-    el.innerHTML = d.matches.map(m => `
-      <button class="listitem" data-match="${m.id}">
-        <span class="avatar">${m.other.photo ? `<img src="${m.other.photo}">` : esc((m.other.name||'?')[0].toUpperCase())}</span>
-        <span style="flex:1"><b>${esc(m.other.name)}, ${m.other.age}</b><br>
-        <span class="muted">${esc(countryName(m.other.country))}${m.last ? ' · ' + esc(m.last.body.slice(0,40)) : ''}</span></span>
-        ${m.unread ? `<span class="badge" style="position:static">${m.unread}</span>` : ''}
-      </button>`).join('');
-    el.querySelectorAll('[data-match]').forEach(b => b.onclick = () => viewChat(b.dataset.match));
-  } catch { document.getElementById('m-list').innerHTML = `<p class="center muted">${esc(t('error'))}</p>`; }
-}
-function viewChat(matchId) {
-  stopPoll(); renderTabs(0);
-  $app().innerHTML = `<div id="chat-wrap"><div class="spin"></div></div>`;
-  let lastJson = '';
-  const draw = async () => {
-    try {
-      const d = await api('chatGet', { matchId });
-      const json = JSON.stringify(d);
-      if (json === lastJson) return;
-      const draftEl = document.getElementById('chat-input');
-      const draft = draftEl ? draftEl.value : '';
-      lastJson = json;
-      const o = d.other || {};
-      document.getElementById('chat-wrap').innerHTML = `
-        <div class="chathead">
-          <button class="iconbtn" id="chat-back">‹</button>
-          <span class="avatar">${o.photo ? `<img src="${o.photo}">` : esc((o.name||'?')[0].toUpperCase())}</span>
-          <span class="grow"><b>${esc(o.name || '')}, ${o.age || ''}</b><br>
-          <span class="muted">${esc(countryName(o.country || ''))}${o.governorate ? ' · ' + esc(o.governorate) : ''}</span></span>
-          ${safetyMenu(o.id)}
-        </div>
-        <div class="msgs">${d.messages.map(m => `<div class="msg ${m.mine?'mine':''}">${esc(m.body)}</div>`).join('')}</div>
-        <div id="chat-game">${gamePanelHtml(d.game, me.id)}</div>
-        <form class="composer" id="chat-form">
-          <input id="chat-input" maxlength="1000" placeholder="${esc(t('typeMsg'))}" value="${esc(draft)}">
-          <button type="submit">${esc(t('send'))}</button>
-        </form>`;
-      document.getElementById('chat-back').onclick = () => { tab = 'matches'; render(); };
-      wireSafetyMenu(o.id, () => { tab = 'matches'; render(); });
-      wireGamePanel(document.getElementById('chat-game'), async (payload) => {
-        try { await api('chatGame', Object.assign({ matchId }, payload)); lastJson = ''; draw(); }
-        catch { toast(t('error')); }
-      });
-      document.getElementById('chat-form').onsubmit = async (e) => {
-        e.preventDefault();
-        const input = document.getElementById('chat-input');
-        const body = input.value.trim(); if (!body) return;
-        input.value = '';
-        try { await api('chatSend', { matchId, body }); lastJson = ''; draw(); }
-        catch { toast(t('error')); }
-      };
-      window.scrollTo(0, document.body.scrollHeight);
-    } catch { /* keep polling */ }
-  };
-  draw();
-  pollTimer = setInterval(draw, 2500);
-}
 /* ================= random chat ================= */
 let randSession = null;
 function viewRandom() {
-  stopPoll(); renderTabs(0);
+  stopPoll(); renderTabs();
   const savedWant = localStorage.getItem('linko-want-country') || 'ANY';
+  const savedMine = localStorage.getItem('linko-my-country') || 'EG';
+  const adultOk = localStorage.getItem('linko-adult') === '1';
   $app().innerHTML = `
     <h2>🎲 ${esc(t('randomTitle'))}</h2>
     <p class="muted">${esc(t('randomDesc'))}</p>
+    <label>${esc(t('yourCountry'))}</label>
+    <select id="r-my-country">
+      ${COUNTRIES.map(c => `<option value="${c[0]}" ${savedMine===c[0]?'selected':''}>${esc(lang==='ar'?c[2]:c[1])}</option>`).join('')}
+    </select>
     <label>${esc(t('chatFrom'))}</label>
     <select id="r-country">
       <option value="ANY" ${savedWant==='ANY'?'selected':''}>🌍 ${esc(t('allCountries'))}</option>
@@ -582,26 +324,36 @@ function viewRandom() {
       <button type="button" class="chip on" data-v="">${esc(t('anyInterest'))}</button>
       ${INTERESTS.map(i => `<button type="button" class="chip" data-v="${i}">${esc(t('interestNames')[i])}</button>`).join('')}
     </div>
-    <div style="height:18px"></div>
-    <button class="btn" id="r-start">${esc(t('startChatBtn'))}</button>
+    <label class="checkline"><input type="checkbox" id="r-adult" ${adultOk?'checked':''}><span>${esc(t('adult'))}</span></label>
+    <button class="btn" id="r-start" ${adultOk?'':'disabled'}>${esc(t('startChatBtn'))}</button>
     <div class="panel"><h2>${esc(t('safety'))}</h2><ul class="safety">
       ${t('safetyList').map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
   document.querySelectorAll('#r-interest .chip').forEach(ch => ch.onclick = () => {
     document.querySelectorAll('#r-interest .chip').forEach(x => x.classList.remove('on'));
     ch.classList.add('on');
   });
+  const adultBox = document.getElementById('r-adult');
+  adultBox.onchange = () => {
+    document.getElementById('r-start').disabled = !adultBox.checked;
+    if (adultBox.checked) localStorage.setItem('linko-adult', '1');
+    else localStorage.removeItem('linko-adult');
+  };
   document.getElementById('r-start').onclick = async () => {
     const wantCountry = document.getElementById('r-country').value;
+    const country = document.getElementById('r-my-country').value;
     localStorage.setItem('linko-want-country', wantCountry);
+    localStorage.setItem('linko-my-country', country);
     const interest = document.querySelector('#r-interest .chip.on').dataset.v;
     try {
-      const d = await api('randomJoin', { wantCountry, interest });
+      const d = await api('randomJoin', { country, wantCountry, interest, adult: adultBox.checked });
+      randMyId = d.myId || randMyId;
       randSession = d.sessionId;
       viewRandomSession(wantCountry, interest);
     } catch { toast(t('error')); }
   };
 }
 function viewRandomSession(wantCountry, interest) {
+  const myCountry = localStorage.getItem('linko-my-country') || 'EG';
   stopPoll();
   let lastJson = '', ended = false;
   $app().innerHTML = `<div id="r-wrap"><div class="spin"></div></div>`;
@@ -609,8 +361,8 @@ function viewRandomSession(wantCountry, interest) {
     stopPoll();
     try { await api('randomEnd', { sessionId: randSession }); } catch {}
     try {
-      const d = await api('randomJoin', { wantCountry, interest });
-      randSession = d.sessionId; lastJson = ''; ended = false;
+      const d = await api('randomJoin', { country: myCountry, wantCountry, interest, adult: true });
+      randSession = d.sessionId; randMyId = d.myId || randMyId; lastJson = ''; ended = false;
       viewRandomSession(wantCountry, interest);
     } catch { toast(t('error')); viewRandom(); }
   };
@@ -618,6 +370,7 @@ function viewRandomSession(wantCountry, interest) {
     if (ended) return;
     try {
       const d = await api('randomPoll', { sessionId: randSession });
+      if (d.myId) randMyId = d.myId;
       const json = JSON.stringify(d);
       if (json === lastJson) return;
       const draftEl = document.getElementById('r-input');
@@ -657,7 +410,7 @@ function viewRandomSession(wantCountry, interest) {
           <div class="sysmsg">💡 ${esc(t('icebreaker'))}: ${esc(ICEBREAKERS[lang][d.icebreaker % ICEBREAKERS[lang].length])}</div>
           ${d.messages.map(m => `<div class="msg ${m.mine?'mine':''}">${esc(m.body)}</div>`).join('')}
         </div>
-        <div id="r-game">${gamePanelHtml(d.game, me.id)}</div>
+        <div id="r-game">${gamePanelHtml(d.game, d.myId || randMyId)}</div>
         <form class="composer" id="r-form">
           <input id="r-input" maxlength="1000" placeholder="${esc(t('typeMsg'))}" value="${esc(draft)}">
           <button type="submit">${esc(t('send'))}</button>
@@ -693,7 +446,7 @@ function viewRandomSession(wantCountry, interest) {
 }
 /* ================= games vs computer ================= */
 function viewGames() {
-  stopPoll(); renderTabs(0);
+  stopPoll(); renderTabs();
   $app().innerHTML = `<h2>🕹 ${esc(t('gamesTitle'))}</h2><p class="muted">${esc(t('playVsComputer'))}</p>
     <div class="gamesgrid">
       <button class="gamecard" data-g="rps"><span class="ic">✊✋✌️</span>${esc(t('rps'))}</button>
@@ -844,64 +597,36 @@ function gameDomino() {
   draw();
 }
 
-/* ================= profile & settings ================= */
-function viewProfile() {
-  stopPoll(); renderTabs(0);
+/* ================= settings ================= */
+function viewSettings() {
+  stopPoll(); renderTabs();
   $app().innerHTML = `
-    <div class="card"><div class="photo" style="height:240px">${me.photo ? `<img src="${me.photo}">` : esc((me.name||'?')[0].toUpperCase())}</div>
-    <div class="cardbody"><div class="name">${esc(me.name)}, ${me.age}</div>
-    <div class="meta">${esc(t(me.gender))} · ${esc(countryName(me.country))}${me.governorate ? ' · ' + esc(me.governorate) : ''}</div>
-    <div class="meta">${esc(t(me.intent))}</div>
-    ${me.bio ? `<p>${esc(me.bio)}</p>` : ''}
-    <div class="tags">${me.interests.map(i => `<span class="tag">${esc(t('interestNames')[i] || i)}</span>`).join('')}</div>
-    </div></div>
-    <div style="height:14px"></div>
-    <button class="btn" id="p-edit">${esc(t('editProfile'))}</button>
-    <h2>${esc(t('settings'))}</h2>
+    <h2>⚙️ ${esc(t('settings'))}</h2>
     <label>${esc(t('language'))}</label>
     <div class="chips">
-      <button class="chip ${lang==='en'?'on':''}" id="p-lang-en">English</button>
-      <button class="chip ${lang==='ar'?'on':''}" id="p-lang-ar">العربية</button>
+      <button class="chip ${lang==='en'?'on':''}" id="s-lang-en">English</button>
+      <button class="chip ${lang==='ar'?'on':''}" id="s-lang-ar">العربية</button>
     </div>
     <div style="height:14px"></div>
-    <button class="btn ghost" id="p-pause">${esc(me.active ? t('pauseProfile') : t('resumeProfile'))}</button>
-    <div style="height:10px"></div>
-    <button class="btn ghost" id="p-install">${esc(t('install'))}</button>
+    <button class="btn ghost" id="s-install">${esc(t('install'))}</button>
+    <p class="muted">${esc(t('installHow'))}</p>
     <div class="panel"><h2>${esc(t('safety'))}</h2><ul class="safety">
-      ${t('safetyList').map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
-    <button class="btn ghost" id="p-delete">🗑 ${esc(t('deleteProfile'))}</button>`;
-  document.getElementById('p-edit').onclick = () => profileForm(me);
-  document.getElementById('p-lang-en').onclick = () => setLang('en');
-  document.getElementById('p-lang-ar').onclick = () => setLang('ar');
-  document.getElementById('p-pause').onclick = async () => {
-    try { const d = await api('profilePause', { active: !me.active }); me.active = d.active; viewProfile(); }
-    catch { toast(t('error')); }
-  };
-  document.getElementById('p-install').onclick = async () => {
+      ${t('safetyList').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  document.getElementById('s-lang-en').onclick = () => setLang('en');
+  document.getElementById('s-lang-ar').onclick = () => setLang('ar');
+  document.getElementById('s-install').onclick = async () => {
     if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; }
     else toast(t('installHow'));
-  };
-  document.getElementById('p-delete').onclick = async () => {
-    if (!confirm(t('deleteConfirm'))) return;
-    try { await api('profileDelete'); me = null; localStorage.removeItem('linko-token'); location.reload(); }
-    catch { toast(t('error')); }
   };
 }
 
 /* ================= render & init ================= */
 function render() {
-  if (!me) { profileForm(null); return; }
-  ({ discover: viewDiscover, random: viewRandom, games: viewGames,
-     matches: viewMatches, profile: viewProfile })[tab]();
-  refreshBadge();
+  ({ random: viewRandom, games: viewGames, settings: viewSettings })[tab]();
 }
-(async () => {
-  applyLang();
-  $app().innerHTML = '<div class="spin"></div>';
-  try { const d = await api('profileMe'); me = d.profile; } catch { me = null; }
-  render();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-})();
+applyLang();
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>
 </html>
